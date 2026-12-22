@@ -4,7 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Human Link | Maruthamunai &amp; Kalmunai, Sri Lanka</title>
-<link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+* {box-sizing:border-box}
+:root {--red:#800000; --ink:#181614; --paper:#f8f6f1}
+body {margin:0;color:var(--ink);font:17px/1.55 'DM Sans',Arial,sans-serif}
+a {color:inherit;text-decoration:none}
+a:hover {text-decoration:underline;text-underline-offset:4px}
+:focus-visible {outline:3px solid #3986e4;outline-offset:3px}
+.skip {position:absolute;left:-9999px;background:white;padding:12px;z-index:5}
+.skip:focus {left:10px}
+.wrap {width:min(88%,1240px);margin:auto}
+header {background:var(--red);color:white;border-top:5px solid white}
+nav {display:flex;align-items:center;justify-content:space-between;max-width:1260px;margin:auto;padding:0 16px;min-height:87px;text-transform:uppercase;font:16px/1.4 Arial,sans-serif}
+details {position:relative}
+summary {cursor:pointer;list-style:none}
+summary::-webkit-details-marker {display:none}
+summary:after {content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-4px) rotate(45deg);margin-left:11px}
+details[open] summary:after {transform:rotate(225deg)}
+nav>a,summary {padding:14px 0}
+.dropdown {position:absolute;left:-16px;top:100%;background:white;color:var(--ink);width:246px;padding:8px;box-shadow:0 12px 35px #26000024;text-transform:none;z-index:2}
+details:last-of-type .dropdown {left:auto;right:0}
+.dropdown a {display:block;padding:10px 12px}
+.dropdown a:hover,.dropdown a:focus {background:var(--paper);color:var(--red)}
+.hero {background:var(--paper);padding:clamp(50px,6vw,96px) 0}
+.label {display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.label:before {content:'';width:30px;height:2px;background:var(--red);flex:none}
+h1,h2,h3,p {margin:0}
+h1 {font-size:min(15.4vw,216px);font-weight:800;letter-spacing:-.082em;line-height:1.08;margin:.13em 0 .22em -.05em}
+h1 span,.more {color:var(--red)}
+.intro,.actions,footer .wrap {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.intro {border-top:1px solid #c9c4bd;padding-top:32px}
+.intro p {font-size:clamp(19px,1.8vw,27px);max-width:34em;line-height:1.4;letter-spacing:-.025em}
+.actions {flex:none;gap:10px;flex-wrap:wrap}
+.actions a {font-size:16px;font-weight:600;padding:14px 24px;border:1px solid var(--red);border-radius:40px;color:var(--red)}
+.actions a:first-child,.actions a:hover {background:var(--red);color:white}
+.split,#contact {padding:clamp(54px,7vw,110px) 0}
+.split,.centres {display:grid;grid-template-columns:2fr 3fr;gap:7%}
+h2 {font-size:clamp(44px,5vw,78px);letter-spacing:-.065em;line-height:1.06;margin-bottom:26px}
+.split p {max-width:35em;margin-bottom:24px}
+.more {font-weight:700}
+.list {border-top:1px solid #ccc;counter-reset:item}
+.list a {display:flex;align-items:center;padding:16px 0;border-bottom:1px solid #ccc;font-size:clamp(18px,1.65vw,25px);font-weight:500;letter-spacing:-.03em}
+.list a:before {counter-increment:item;content:counter(item,decimal-leading-zero);font-size:13px;color:var(--red);margin-right:6%}
+.list a:after {content:'↗';margin-left:auto;color:var(--red)}
+#contact {background:var(--ink);color:white}
+.centres {grid-template-columns:repeat(3,1fr);gap:4%;margin-top:46px}
+article {border-top:1px solid #655e57;padding-top:24px}
+article .label:before {background:#ff877b}
+h3 {font-size:clamp(23px,2vw,32px);letter-spacing:-.04em;line-height:1.2;margin:22px 0}
+address {font-style:normal;color:#d4cec7;margin-bottom:20px}
+article a {display:block;width:fit-content;padding:4px 0}
+article a:first-of-type {text-decoration:underline;text-underline-offset:4px}
+footer {background:var(--red);color:white;padding:24px 0}
+@media(max-width:960px){
+ nav {font-size:14px}
+ .intro {align-items:start;flex-direction:column;gap:26px}
+ .centres,.split {grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:810px){
+ nav {flex-wrap:wrap;justify-content:center;gap:0 22px;padding:8px 12px;position:relative;font-size:13px}
+ nav>a,summary {padding:12px 0}
+ details {position:static}
+ .dropdown,details:last-of-type .dropdown {left:0;right:0;width:100%;max-height:60vh;overflow:auto}
+ .actions a {font-size:14px;padding:12px 16px}
+ .label {font-size:10px;letter-spacing:.06em}
+ h1 {margin-top:.4em;margin-bottom:.5em}
+}
+
+</style>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -119,3 +187,4 @@ document.addEventListener('keydown', event => {
 </script>
 </body>
 </html>
+
