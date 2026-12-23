@@ -72,71 +72,89 @@ footer {background:var(--red);color:white;padding:24px 0}
  h1 {margin-top:.4em;margin-bottom:.5em}
 }
 
+
+main:focus{outline:none}
+main{min-height:76vh}
+.inside,.craft{background:var(--paper)}
+.inside,.support{padding:clamp(44px,6vw,90px) 0}
+.inside h1,#contact h1{font-size:clamp(42px,6vw,96px);letter-spacing:-.06em;overflow-wrap:anywhere;margin-bottom:0}
+.copy{font-size:clamp(18px,1.55vw,23px);overflow-wrap:anywhere}
+.copy p{margin-bottom:22px}
+.copy .more{display:inline-block;margin-top:24px}
+aside .label,.craft .label{margin-bottom:22px}
+.support .actions{justify-content:start}
+footer button{background:none;border:0;color:white;font:inherit;cursor:pointer}
+nav [aria-current],details:has([aria-current]) summary{text-decoration:underline;text-underline-offset:6px}
+.list a:after{content:'→'}
+@media(max-width:810px){nav{max-width:100%}.intro .actions{flex-shrink:1}.hero h1{font-size:15vw}}
 </style>
 </head>
 <body id="home">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" onclick="event.preventDefault();document.querySelector('main').focus()">Skip to content</a>
 <header>
 <nav aria-label="Main">
-<a href="#home">Home</a>
+<a href="#/">Home</a>
 <details name="nav"><summary>About Us</summary>
-<div class="dropdown"><a href="https://www.humanlink.lk/about.php">About Us</a>
-<a href="https://www.humanlink.lk/about.php?read=1">Founder Message</a>
-<a href="https://www.humanlink.lk/about.php?read=2">History</a>
-<a href="https://www.humanlink.lk/about.php?read=6">Executive Committee</a>
-<a href="https://www.humanlink.lk/about.php?read=4">Staff &amp; Management</a>
-<a href="https://www.humanlink.lk/about.php?read=5">General Body</a></div></details>
+<div class="dropdown"><a href="#/about">About Us</a>
+<a href="#/about/founder-message">Founder Message</a>
+<a href="#/about/history">History</a>
+<a href="#/about/executive-committee">Executive Committee</a>
+<a href="#/about/staff-management">Staff &amp; Management</a>
+<a href="#/about/general-body">General Body</a></div></details>
 <details name="nav"><summary>What We Do</summary>
-<div class="dropdown"><a href="https://www.humanlink.lk/whatwedo.php?read=1">Education</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=2">Skill Development</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=3">Coaching &amp; Mentoring</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=4">Residential Care</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=5">Vocational Training</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=6">Health Care</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=7">Training &amp; Consultancy</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=8">Livelihood Development</a></div></details>
-<a href="https://www.humanlink.lk/news.php">News &amp; Events</a>
+<div class="dropdown"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></details>
+<a href="#/news">News &amp; Events</a>
 <details name="nav"><summary>Gallery</summary>
-<div class="dropdown"><a href="https://www.humanlink.lk/gallery.php?id=1">Education</a>
-<a href="https://www.humanlink.lk/gallery.php?id=2">Skills Development</a>
-<a href="https://www.humanlink.lk/gallery.php?id=3">Coaching &amp; Mentoring</a>
-<a href="https://www.humanlink.lk/gallery.php?id=4">Residential Care</a>
-<a href="https://www.humanlink.lk/gallery.php?id=5">Vocational Training</a>
-<a href="https://www.humanlink.lk/gallery.php?id=6">Health Care</a>
-<a href="https://www.humanlink.lk/gallery.php?id=6">Training &amp; Consultancy</a>
-<a href="https://www.humanlink.lk/gallery.php?id=5">Livelihood Development</a></div></details>
+<div class="dropdown"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></details>
 <details name="nav"><summary>Donate Us</summary>
-<div class="dropdown"><a href="https://www.humanlink.lk/donate1.php">Educate a child a day</a>
-<a href="https://www.humanlink.lk/donate2.php">Feed a child a day</a>
-<a href="https://www.humanlink.lk/donate3.php">Sponsor a child a month</a></div></details>
-<a href="#contact">Contact Us</a>
+<div class="dropdown"><a href="#/donate/educate-a-child-a-day">Educate a child a day</a>
+<a href="#/donate/feed-a-child-a-day">Feed a child a day</a>
+<a href="#/donate/sponsor-a-child-a-month">Sponsor a child a month</a></div></details>
+<a href="#/contact">Contact Us</a>
 </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1"></main>
+<template data-route="" data-title="Home">
 <section class="hero">
 <div class="wrap">
 <div class="label">Maruthamunai &amp; Kalmunai &nbsp; / &nbsp; Sri Lanka</div>
 <h1>Human <span>Link</span></h1>
 <div class="intro">
 <p>Human Link supports around 50 students with disabilities through education, care and practical training.</p>
-<div class="actions"><a href="#work">What we do ↓</a><a href="#contact">Contact us</a></div>
+<div class="actions"><a href="#/programmes">What we do ↓</a><a href="#/contact">Contact us</a></div>
 </div>
 </div>
 </section>
 <section id="work" class="wrap split">
 <div><h2>What we do</h2>
 <p>From classroom learning to crafting with coconut shells, students practise skills they can use at home and at work.</p>
-<a class="more" href="https://www.humanlink.lk/about.php">About Human Link ↗</a></div>
-<div class="list"><a href="https://www.humanlink.lk/whatwedo.php?read=1">Education</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=2">Skill Development</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=3">Coaching &amp; Mentoring</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=4">Residential Care</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=5">Vocational Training</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=6">Health Care</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=7">Training &amp; Consultancy</a>
-<a href="https://www.humanlink.lk/whatwedo.php?read=8">Livelihood Development</a></div>
+<a class="more" href="#/about">About Human Link →</a></div>
+<div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div>
 </section>
-<section id="contact"><div class="wrap">
+<section class="craft"><div class="wrap split"><div><div class="label">Student creations</div><h2>Coconut shell crafts</h2></div><div><p>Students at Human Link make crafts from coconut shells as part of their practical learning.</p><a class="more" href="mailto:rc@humanlink.lk?subject=Coconut%20shell%20crafts">Ask about products →</a></div></div></section><section class="support"><div class="wrap"><h2>Support our students</h2><div class="actions"><a href="#/donate/educate-a-child-a-day">Educate a child a day</a>
+<a href="#/donate/feed-a-child-a-day">Feed a child a day</a>
+<a href="#/donate/sponsor-a-child-a-month">Sponsor a child a month</a></div></div></section><section id="contact"><div class="wrap">
 <h2>Contact us</h2>
 <div class="centres">
 <article>
@@ -164,8 +182,377 @@ footer {background:var(--red);color:white;padding:24px 0}
 <a href="tel:+94771397114">+94 77 1397114</a>
 </article>
 </div></div></section>
-</main>
-<footer><div class="wrap">© Human Link <a href="#home">Back to top ↑</a></div></footer>
+
+</template>
+<template data-route="contact" data-title="Contact Us">
+<section id="contact"><div class="wrap">
+<h1>Contact us</h1>
+<div class="centres">
+<article>
+<div class="label">Resource Centre</div>
+<h3>Resource Centre for Persons with Disabilities</h3>
+<address>Nooraniyah Road, Maruthamunai<br>Sri Lanka</address>
+<a href="mailto:rc@humanlink.lk">rc@humanlink.lk</a>
+<a href="tel:+94675677714">+94 67 5677714</a>
+<a href="tel:+94675677715">+94 67 5677715</a>
+<a href="tel:+94771397114">+94 77 1397114</a>
+</article>
+<article>
+<div class="label">HL-HCC</div>
+<h3>Human Link Health Care Center</h3>
+<address>Kariyappar Road, Maruthamunai 5<br>Sri Lanka</address>
+<a href="mailto:hcc@humanlink.lk">hcc@humanlink.lk</a>
+<a href="tel:+94672225981">+94 67 2225981</a>
+<a href="tel:+94775655148">+94 77 5655148</a>
+</article>
+<article>
+<div class="label">HL-VTC</div>
+<h3>Human Link Vocational Training Center</h3>
+<address>127, Rest House Road, Kalmunai<br>Sri Lanka</address>
+<a href="mailto:vtc@humanlink.lk">vtc@humanlink.lk</a>
+<a href="tel:+94771397114">+94 77 1397114</a>
+</article>
+</div></div></section>
+
+</template>
+<template data-route="about" data-title="About Us">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a></div><h1>About Us</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: about -->
+<p>Human Link is a school and resource centre supporting around 50 students with disabilities in Sri Lanka.</p><p>Students develop practical skills through activities such as making coconut shell crafts.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">About Us</div><div class="list"><a href="#/about/founder-message">Founder Message</a>
+<a href="#/about/history">History</a>
+<a href="#/about/executive-committee">Executive Committee</a>
+<a href="#/about/staff-management">Staff &amp; Management</a>
+<a href="#/about/general-body">General Body</a></div></aside></div>
+</template>
+<template data-route="programmes" data-title="What We Do">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a></div><h1>What We Do</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes -->
+<p>Explore the eight areas of support offered by Human Link.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery" data-title="Gallery">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a></div><h1>Gallery</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery -->
+<p>Choose a programme to view its gallery.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="news" data-title="News &amp; Events">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a></div><h1>News &amp; Events</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: news -->
+<p>No updates have been added to this site yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Explore</div><div class="list"><a href="#/programmes">What We Do</a><a href="#/gallery">Gallery</a></div></aside></div>
+</template>
+<template data-route="donate" data-title="Donate Us">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a></div><h1>Donate Us</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: donate -->
+<p>Choose a sponsorship programme to contact Human Link.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Donate Us</div><div class="list"><a href="#/donate/educate-a-child-a-day">Educate a child a day</a>
+<a href="#/donate/feed-a-child-a-day">Feed a child a day</a>
+<a href="#/donate/sponsor-a-child-a-month">Sponsor a child a month</a></div></aside></div>
+</template>
+<template data-route="about/founder-message" data-title="Founder Message">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/about">About Us</a></div><h1>Founder Message</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: about/founder-message -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">About Us</div><div class="list"><a href="#/about/history">History</a>
+<a href="#/about/executive-committee">Executive Committee</a>
+<a href="#/about/staff-management">Staff &amp; Management</a>
+<a href="#/about/general-body">General Body</a></div></aside></div>
+</template>
+<template data-route="about/history" data-title="History">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/about">About Us</a></div><h1>History</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: about/history -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">About Us</div><div class="list"><a href="#/about/founder-message">Founder Message</a>
+<a href="#/about/executive-committee">Executive Committee</a>
+<a href="#/about/staff-management">Staff &amp; Management</a>
+<a href="#/about/general-body">General Body</a></div></aside></div>
+</template>
+<template data-route="about/executive-committee" data-title="Executive Committee">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/about">About Us</a></div><h1>Executive Committee</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: about/executive-committee -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">About Us</div><div class="list"><a href="#/about/founder-message">Founder Message</a>
+<a href="#/about/history">History</a>
+<a href="#/about/staff-management">Staff &amp; Management</a>
+<a href="#/about/general-body">General Body</a></div></aside></div>
+</template>
+<template data-route="about/staff-management" data-title="Staff &amp; Management">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/about">About Us</a></div><h1>Staff &amp; Management</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: about/staff-management -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">About Us</div><div class="list"><a href="#/about/founder-message">Founder Message</a>
+<a href="#/about/history">History</a>
+<a href="#/about/executive-committee">Executive Committee</a>
+<a href="#/about/general-body">General Body</a></div></aside></div>
+</template>
+<template data-route="about/general-body" data-title="General Body">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/about">About Us</a></div><h1>General Body</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: about/general-body -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">About Us</div><div class="list"><a href="#/about/founder-message">Founder Message</a>
+<a href="#/about/history">History</a>
+<a href="#/about/executive-committee">Executive Committee</a>
+<a href="#/about/staff-management">Staff &amp; Management</a></div></aside></div>
+</template>
+<template data-route="programmes/education" data-title="Education">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Education</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/education -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/skill-development" data-title="Skill Development">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Skill Development</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/skill-development -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/coaching-mentoring" data-title="Coaching &amp; Mentoring">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Coaching &amp; Mentoring</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/coaching-mentoring -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/residential-care" data-title="Residential Care">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Residential Care</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/residential-care -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/vocational-training" data-title="Vocational Training">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Vocational Training</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/vocational-training -->
+<p>Human Link Vocational Training Center<br>127, Rest House Road, Kalmunai.</p><a href="mailto:vtc@humanlink.lk">vtc@humanlink.lk</a>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/health-care" data-title="Health Care">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Health Care</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/health-care -->
+<p>Human Link Health Care Center<br>Kariyappar Road, Maruthamunai 5.</p><a href="mailto:hcc@humanlink.lk">hcc@humanlink.lk</a>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/training-consultancy" data-title="Training &amp; Consultancy">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Training &amp; Consultancy</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/training-consultancy -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="programmes/livelihood-development" data-title="Livelihood Development">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/programmes">What We Do</a></div><h1>Livelihood Development</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: programmes/livelihood-development -->
+<p>This section is awaiting the original text.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">What We Do</div><div class="list"><a href="#/programmes/education">Education</a>
+<a href="#/programmes/skill-development">Skill Development</a>
+<a href="#/programmes/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/programmes/residential-care">Residential Care</a>
+<a href="#/programmes/vocational-training">Vocational Training</a>
+<a href="#/programmes/health-care">Health Care</a>
+<a href="#/programmes/training-consultancy">Training &amp; Consultancy</a></div></aside></div>
+</template>
+<template data-route="gallery/education" data-title="Education">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Education</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/education -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/skills-development" data-title="Skills Development">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Skills Development</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/skills-development -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/coaching-mentoring" data-title="Coaching &amp; Mentoring">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Coaching &amp; Mentoring</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/coaching-mentoring -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/residential-care" data-title="Residential Care">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Residential Care</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/residential-care -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/vocational-training" data-title="Vocational Training">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Vocational Training</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/vocational-training -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/health-care" data-title="Health Care">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Health Care</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/health-care -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/training-consultancy" data-title="Training &amp; Consultancy">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Training &amp; Consultancy</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/training-consultancy -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/livelihood-development">Livelihood Development</a></div></aside></div>
+</template>
+<template data-route="gallery/livelihood-development" data-title="Livelihood Development">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/gallery">Gallery</a></div><h1>Livelihood Development</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: gallery/livelihood-development -->
+<p>Photos for this gallery have not been added yet.</p>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Gallery</div><div class="list"><a href="#/gallery/education">Education</a>
+<a href="#/gallery/skills-development">Skills Development</a>
+<a href="#/gallery/coaching-mentoring">Coaching &amp; Mentoring</a>
+<a href="#/gallery/residential-care">Residential Care</a>
+<a href="#/gallery/vocational-training">Vocational Training</a>
+<a href="#/gallery/health-care">Health Care</a>
+<a href="#/gallery/training-consultancy">Training &amp; Consultancy</a></div></aside></div>
+</template>
+<template data-route="donate/educate-a-child-a-day" data-title="Educate a child a day">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/donate">Donate Us</a></div><h1>Educate a child a day</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: donate/educate-a-child-a-day -->
+<p>Contact the Resource Centre for details about this sponsorship programme.</p><a class="more" href="mailto:rc@humanlink.lk?subject=Educate%20a%20child%20a%20day">Email the Resource Centre →</a>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Donate Us</div><div class="list"><a href="#/donate/feed-a-child-a-day">Feed a child a day</a>
+<a href="#/donate/sponsor-a-child-a-month">Sponsor a child a month</a></div></aside></div>
+</template>
+<template data-route="donate/feed-a-child-a-day" data-title="Feed a child a day">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/donate">Donate Us</a></div><h1>Feed a child a day</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: donate/feed-a-child-a-day -->
+<p>Contact the Resource Centre for details about this sponsorship programme.</p><a class="more" href="mailto:rc@humanlink.lk?subject=Feed%20a%20child%20a%20day">Email the Resource Centre →</a>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Donate Us</div><div class="list"><a href="#/donate/educate-a-child-a-day">Educate a child a day</a>
+<a href="#/donate/sponsor-a-child-a-month">Sponsor a child a month</a></div></aside></div>
+</template>
+<template data-route="donate/sponsor-a-child-a-month" data-title="Sponsor a child a month">
+<section class="inside"><div class="wrap"><div class="label"><a href="#/">Home</a> / <a href="#/donate">Donate Us</a></div><h1>Sponsor a child a month</h1></div></section>
+<div class="wrap split"><div class="copy">
+<!-- Page content: donate/sponsor-a-child-a-month -->
+<p>Contact the Resource Centre for details about this sponsorship programme.</p><a class="more" href="mailto:rc@humanlink.lk?subject=Sponsor%20a%20child%20a%20month">Email the Resource Centre →</a>
+<p><a class="more" href="#/contact">Contact us →</a></p></div><aside><div class="label">Donate Us</div><div class="list"><a href="#/donate/educate-a-child-a-day">Educate a child a day</a>
+<a href="#/donate/feed-a-child-a-day">Feed a child a day</a></div></aside></div>
+</template>
+<footer><div class="wrap">© Human Link <button onclick="window.scrollTo(0,0)">Back to top ↑</button></div></footer>
 <script>
 const menus = [...document.querySelectorAll('nav details')];
 function closeMenus(event) {
@@ -184,6 +571,28 @@ document.addEventListener('keydown', event => {
     }
   }
 });
+
+const views = new Map(Array.from(document.querySelectorAll('template[data-route]'), t=>[t.dataset.route,t]));
+function render(){
+  const key=location.hash.replace(/^#\/?/,'');
+  const view=views.get(key)||views.get('');
+  const main=document.querySelector('main');
+  main.replaceChildren(view.content.cloneNode(true));
+  document.title=view.dataset.title+' | Human Link';
+  menus.forEach(menu=>menu.open=false);
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash==='#/'+view.dataset.route)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  main.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#/"]');
+  if(a && a.hash===location.hash){e.preventDefault();render()}
+});
+render();
 </script>
 </body>
 </html>
