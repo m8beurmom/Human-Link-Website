@@ -1,0 +1,87 @@
+HUMAN LINK  /  OWNER GUIDE
+Keep this file private. Upload only the Human-Link folder containing index.html.
+
+1   PREVIEW AND EDIT
+
+Double-click Human-Link/index.html to open it in Chrome or Edge. All seven
+pages, site styles, the typeface and the photos are in this single file.
+You need an internet connection to see the maps.
+
+At the bottom of any page, select “Edit this copy”. This button appears
+when opening the file on your computer. It is hidden on the published site.
+
+• Home & About us changes the main picture and introductory paragraphs.
+• Products & prices changes each product's picture, name, price and text.
+  This also updates the basket, gallery and product pages.
+• Gallery & workshop lets you change illustrations or add a new gallery
+  entry with its own picture, title and description.
+• Social links & centres lets you add the school’s official Instagram URL
+  and update the Facebook link, phone numbers and addresses.
+• School history contains all ten milestones and the registration numbers.
+
+Click “Download index.html” before closing the tab. Open the new download
+to check it. Keep a backup of your previous version. Put the new download
+in the Human-Link folder and ensure its name is exactly index.html, even
+if the browser added a number to its name. Republish after each update.
+Use the latest downloaded file as the starting point for your next edit.
+
+The AI pictures show example designs. Replace them with your own photos
+before selling if the finished pieces look different. Confirm the turtle
+shape, hardware, product descriptions, Facebook account, directions and
+telephone numbers with Human Link. Maps search by address. They have not
+been checked against exact entrance coordinates.
+
+2   PUBLISH AND ACTIVATE ORDERS
+
+The file on your computer shows an order preview only. It never submits
+a real order. Do not publish the shop on GitHub Pages. This version uses
+Netlify Forms to receive orders without running a separate server.
+
+1. Sign in to the Netlify account that will manage the store. Review the
+   hosting plan and form submission limits. Open https://app.netlify.com/drop
+   and drag in the Human-Link folder with only index.html inside.
+2. In that project, open Forms. Enable form detection if necessary. In
+   Deploys, drag the Human-Link folder into the deploy area again after
+   enabling detection. Open Forms and confirm “human-link-orders” appears.
+3. Under Forms > Submission notifications, add an email notification for
+   new submissions to human-link-orders. Use this private recipient
+
+   tabishrozaan.2010@gmail.com
+
+   Save the notification and complete any verification the service asks for.
+   Change this recipient in Netlify when Human Link takes over the store.
+4. On the deployed HTTPS address, add a cup, a spoon and a turtle key holder.
+   You should see LKR 1,000 before delivery. Use your own contact details
+   and “TEST — do not ship” in Notes. Select Place order. Check the reference
+   in the confirmation against the Forms inbox and the email notification.
+   If you see Review order instead, the hosted form is not active. Check form
+   detection and redeploy. If a notification is missing, check the dashboard,
+   spam folders and notification settings before sharing the shop address.
+5. For future updates, go to Deploys on the same project and upload the
+   updated Human-Link folder. Creating a new project will not carry over
+   the notification settings.
+
+3   HANDLING AN ORDER
+
+The shop takes requests for delivery or collection. It records the order
+reference, products, quantities, subtotal, customer name, email, phone,
+delivery preference, delivery address when applicable and any notes.
+
+Open your project's Forms inbox to review orders. Restrict access to staff
+who need it. Check the items and recalculate the subtotal against the price
+list before confirming. The submitted amount is a client-side estimate.
+Contact the buyer to confirm availability, shipping cost and payment method.
+No bank transfer, card charge or payment verification takes place on the site.
+Confirm payment through your usual process before dispatch. Never request
+card numbers or security codes in order notes.
+
+Price list at handover
+Coconut shell spoon     LKR 250
+Coconut shell cup       LKR 250
+Turtle key holder       LKR 500
+
+Help from Netlify
+https://docs.netlify.com/deploy/create-deploys/
+https://docs.netlify.com/manage/forms/setup/
+https://docs.netlify.com/manage/forms/notifications/
+
